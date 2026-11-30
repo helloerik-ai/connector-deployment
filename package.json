@@ -1,0 +1,45 @@
+{
+  "name": "@helloerik-ai/connector-deployment",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "packageManager": "pnpm@10.17.1",
+  "bin": {
+    "connector-deployment": "dist/src/cli.js"
+  },
+  "exports": {
+    ".": "./dist/src/index.js",
+    "./environment": "./dist/src/environment.js",
+    "./provenance": "./dist/src/provenance.js"
+  },
+  "files": [
+    "dist",
+    "shell",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@helloerik-ai/connector-runtime": ">=0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@helloerik-ai/connector-runtime": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "check": "tsc --noEmit",
+    "build": "pnpm clean && tsc -p tsconfig.build.json",
+    "test": "tsx --test test/*.test.ts",
+    "verify": "pnpm check && pnpm build && pnpm test && pnpm pack:check",
+    "secret-scan": "sh shell/secret-scan.sh",
+    "pack:check": "npm pack --dry-run --json >/dev/null"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
